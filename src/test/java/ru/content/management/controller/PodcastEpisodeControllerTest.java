@@ -5,14 +5,18 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import ru.content.management.service.PopularityService;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import ru.content.management.dto.PodcastEpisodeDTO;
+import ru.content.management.dto.PopularContentDTO;
 import ru.content.management.dto.PodcastEpisodeUpdateDTO;
 import ru.content.management.exception.EntityNotFoundException;
 import ru.content.management.exception.GlobalExceptionHandler;
 import ru.content.management.service.PodcastService;
+
+import java.util.List;
 
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.BDDMockito.given;
@@ -30,6 +34,9 @@ class PodcastEpisodeControllerTest {
 
     @Autowired
     private ObjectMapper objectMapper;
+
+    @MockBean
+    private PopularityService popularityService;
 
     @MockBean
     private PodcastService podcastService;
@@ -105,5 +112,14 @@ class PodcastEpisodeControllerTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404))
                 .andExpect(jsonPath("$.message").value(EPISODE_NOT_FOUND));
+    }
+
+    @Test
+    void findPopularSuccessTest() throws Exception {
+        given(podcastService.findPopularEpisodes()).willReturn(List.of(new PopularContentDTO()));
+
+        mockMvc.perform(get("/episodes/popular"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
     }
 }

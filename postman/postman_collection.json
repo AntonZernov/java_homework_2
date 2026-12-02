@@ -1,0 +1,607 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+    "name": "Java homework",
+    "description": "Коллекция всех эндпоинтов Content API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Статьи",
+      "item": [
+        {
+          "name": "Список статей",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/articles?title=&author=",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "articles"
+              ],
+              "query": [
+                {
+                  "key": "title",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "author",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Статья по ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/articles/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "articles",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Создать статью",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Новая статья\",\n  \"text\": \"Текст статьи\",\n  \"author\": \"Иван Петров\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/articles",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "articles"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Обновить статью",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Обновлённый заголовок\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/articles/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "articles",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Удалить статью",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/articles/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "articles",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Топ-10 статей за час",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/articles/popular",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "articles",
+                "popular"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Видео",
+      "item": [
+        {
+          "name": "Список видео",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/videos?title=&url=&durationFrom=&durationTo=",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "videos"
+              ],
+              "query": [
+                {
+                  "key": "title",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "url",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "durationFrom",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "durationTo",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Видео по ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/videos/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "videos",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Создать видео",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Новое видео\",\n  \"url\": \"https://example.com/videos/new\",\n  \"duration\": \"00:10:30\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/videos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "videos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Обновить видео",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Обновлённое видео\",\n  \"duration\": \"00:12:00\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/videos/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "videos",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Удалить видео",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/videos/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "videos",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Топ-10 видео за час",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/videos/popular",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "videos",
+                "popular"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Подкасты",
+      "item": [
+        {
+          "name": "Список подкастов",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/podcasts?title=",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "podcasts"
+              ],
+              "query": [
+                {
+                  "key": "title",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Подкаст по ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/podcasts/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "podcasts",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Создать подкаст",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Новый подкаст\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/podcasts",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "podcasts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Обновить подкаст",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Обновлённый подкаст\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/podcasts/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "podcasts",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Удалить подкаст",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/podcasts/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "podcasts",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Эпизоды подкаста",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/podcasts/1/episodes?episodeNumber=&title=",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "podcasts",
+                "1",
+                "episodes"
+              ],
+              "query": [
+                {
+                  "key": "episodeNumber",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "title",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Добавить эпизод",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"episodeNumber\": 1,\n  \"title\": \"Новый эпизод\",\n  \"audioUrl\": \"https://example.com/podcasts/new.mp3\",\n  \"duration\": \"00:25:00\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/podcasts/1/episodes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "podcasts",
+                "1",
+                "episodes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Топ-10 подкастов за час",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/podcasts/popular",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "podcasts",
+                "popular"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Эпизоды",
+      "item": [
+        {
+          "name": "Эпизод по ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/episodes/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "episodes",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Обновить эпизод",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Обновлённый эпизод\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/episodes/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "episodes",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Удалить эпизод",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/episodes/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "episodes",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Топ-10 эпизодов за час",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/episodes/popular",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "episodes",
+                "popular"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

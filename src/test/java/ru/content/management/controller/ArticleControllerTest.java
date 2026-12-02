@@ -5,12 +5,15 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import ru.content.management.service.PopularityService;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import ru.content.management.dto.ArticleCreateDTO;
 import ru.content.management.dto.ArticleDTO;
+import ru.content.management.dto.PopularContentDTO;
+import ru.content.management.model.ContentType;
 import ru.content.management.dto.ArticleUpdateDTO;
 import ru.content.management.exception.EntityNotFoundException;
 import ru.content.management.exception.GlobalExceptionHandler;
@@ -19,6 +22,7 @@ import ru.content.management.service.ArticleService;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.verify;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.willThrow;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -34,6 +38,9 @@ class ArticleControllerTest {
 
     @Autowired
     private ObjectMapper objectMapper;
+
+    @MockBean
+    private PopularityService popularityService;
 
     @MockBean
     private ArticleService articleService;
@@ -183,5 +190,26 @@ class ArticleControllerTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404))
                 .andExpect(jsonPath("$.message").value(ARTICLE_NOT_FOUND));
+    }
+
+    @Test
+    void findByIdRecordsViewTest() throws Exception {
+        ArticleDTO article = new ArticleDTO();
+        article.setId(1L);
+        given(articleService.findById(1L)).willReturn(article);
+
+        mockMvc.perform(get("/articles/{id}", 1L))
+                .andExpect(status().isOk());
+
+        verify(popularityService).recordView(ContentType.ARTICLE, 1L);
+    }
+
+    @Test
+    void findPopularSuccessTest() throws Exception {
+        given(articleService.findPopular()).willReturn(List.of(new PopularContentDTO()));
+
+        mockMvc.perform(get("/articles/popular"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
     }
 }

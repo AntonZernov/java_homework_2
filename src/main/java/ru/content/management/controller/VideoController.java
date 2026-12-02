@@ -8,13 +8,15 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import ru.content.management.dto.PopularContentDTO;
 import ru.content.management.dto.VideoCreateDTO;
 import ru.content.management.dto.VideoDTO;
 import ru.content.management.dto.VideoUpdateDTO;
+import ru.content.management.model.ContentType;
+import ru.content.management.service.PopularityService;
 import ru.content.management.service.VideoService;
 
 import java.time.LocalTime;
-import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 @RestController
@@ -24,6 +26,7 @@ import java.util.List;
 public class VideoController {
 
     private final VideoService videoService;
+    private final PopularityService popularityService;
 
     @GetMapping
     @Operation(summary = "Поиск видео")
@@ -33,16 +36,25 @@ public class VideoController {
             @RequestParam(required = false) @Size(max = 1024) String url,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.TIME) LocalTime durationFrom,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.TIME) LocalTime durationTo) {
-        LocalTime cleanFrom = durationFrom != null ? durationFrom.truncatedTo(ChronoUnit.SECONDS) : null;
-        LocalTime cleanTo = durationTo != null ? durationTo.truncatedTo(ChronoUnit.SECONDS) : null;
-        return videoService.find(title, url, durationFrom, durationTo);
+        List<VideoDTO> videos = videoService.find(title, url, durationFrom, durationTo);
+        videos.forEach(video -> popularityService.recordView(ContentType.VIDEO, video.getId()));
+        return videos;
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Получить видео по ID")
     @ResponseStatus(HttpStatus.OK)
     public VideoDTO findById(@PathVariable Long id) {
-        return videoService.findById(id);
+        VideoDTO video = videoService.findById(id);
+        popularityService.recordView(ContentType.VIDEO, video.getId());
+        return video;
+    }
+
+    @GetMapping("/popular")
+    @Operation(summary = "Топ-10 популярных видео за текущий час")
+    @ResponseStatus(HttpStatus.OK)
+    public List<PopularContentDTO> findPopular() {
+        return videoService.findPopular();
     }
 
     @PostMapping

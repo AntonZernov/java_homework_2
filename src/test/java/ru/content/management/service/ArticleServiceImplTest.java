@@ -10,8 +10,10 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import ru.content.management.dto.ArticleCreateDTO;
 import ru.content.management.dto.ArticleDTO;
 import ru.content.management.dto.ArticleUpdateDTO;
+import ru.content.management.dto.PopularContentDTO;
 import ru.content.management.entity.Article;
 import ru.content.management.exception.EntityNotFoundException;
+import ru.content.management.model.ContentType;
 import ru.content.management.repository.ArticleRepository;
 import ru.content.management.utils.ArticleMapper;
 
@@ -28,6 +30,9 @@ class ArticleServiceImplTest {
 
     @Mock
     private ArticleRepository articleRepository;
+
+    @Mock
+    private PopularityService popularityService;
 
     @InjectMocks
     private ArticleServiceImpl articleService;
@@ -234,6 +239,7 @@ class ArticleServiceImplTest {
 
         verify(articleRepository).existsById(1L);
         verify(articleRepository).deleteById(1L);
+        verify(popularityService).remove(ContentType.ARTICLE, 1L);
     }
 
     @Test
@@ -247,5 +253,41 @@ class ArticleServiceImplTest {
         assertEquals("Статья для удаления не найдена", exception.getMessage());
         verify(articleRepository).existsById(99L);
         verify(articleRepository, never()).deleteById(anyLong());
+    }
+
+    @Test
+    void findByIdNotFoundDoesNotRecordViewTest() {
+        when(articleRepository.findById(99L)).thenReturn(java.util.Optional.empty());
+
+        assertThrows(EntityNotFoundException.class, () -> articleService.findById(99L));
+
+        verifyNoInteractions(popularityService);
+    }
+
+    @Test
+    void findPopularMapsTitlesTest() {
+        when(popularityService.findTopIds(ContentType.ARTICLE)).thenReturn(List.of(2L, 1L));
+
+        Article second = createArticle();
+        second.setId(2L);
+        second.setTitle("Second");
+        when(articleRepository.findAllById(List.of(2L, 1L))).thenReturn(List.of(second, createArticle()));
+
+        List<PopularContentDTO> result = articleService.findPopular();
+
+        assertEquals(2, result.size());
+        assertEquals(1, result.get(0).getRank());
+        assertEquals(2L, result.get(0).getContentId());
+        assertEquals("Second", result.get(0).getTitle());
+        assertEquals(ContentType.ARTICLE, result.get(0).getContentType());
+        assertEquals(2, result.get(1).getRank());
+    }
+
+    @Test
+    void findPopularEmptyTest() {
+        when(popularityService.findTopIds(ContentType.ARTICLE)).thenReturn(List.of());
+
+        assertTrue(articleService.findPopular().isEmpty());
+        verify(articleRepository, never()).findAllById(any());
     }
 }

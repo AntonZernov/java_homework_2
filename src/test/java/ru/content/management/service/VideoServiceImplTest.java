@@ -12,6 +12,7 @@ import ru.content.management.dto.VideoDTO;
 import ru.content.management.dto.VideoUpdateDTO;
 import ru.content.management.entity.Video;
 import ru.content.management.exception.EntityNotFoundException;
+import ru.content.management.model.ContentType;
 import ru.content.management.repository.VideoRepository;
 import ru.content.management.utils.VideoMapper;
 
@@ -27,6 +28,8 @@ class VideoServiceImplTest {
 
     @Mock
     private VideoRepository videoRepository;
+    @Mock
+    private PopularityService popularityService;
     @InjectMocks
     private VideoServiceImpl videoService;
 
@@ -228,6 +231,7 @@ class VideoServiceImplTest {
 
         verify(videoRepository).existsById(1L);
         verify(videoRepository).deleteById(1L);
+        verify(popularityService).remove(ContentType.VIDEO, 1L);
     }
 
     @Test

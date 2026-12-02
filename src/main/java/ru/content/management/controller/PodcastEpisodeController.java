@@ -8,7 +8,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import ru.content.management.dto.PodcastEpisodeDTO;
 import ru.content.management.dto.PodcastEpisodeUpdateDTO;
+import ru.content.management.dto.PopularContentDTO;
+import ru.content.management.model.ContentType;
 import ru.content.management.service.PodcastService;
+import ru.content.management.service.PopularityService;
+
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -17,12 +22,22 @@ import ru.content.management.service.PodcastService;
 public class PodcastEpisodeController {
 
     private final PodcastService podcastService;
+    private final PopularityService popularityService;
 
     @GetMapping("/{episodeId}")
     @Operation(summary = "Получить эпизод по ID")
     @ResponseStatus(HttpStatus.OK)
     public PodcastEpisodeDTO findById(@PathVariable Long episodeId) {
-        return podcastService.findEpisodeById(episodeId);
+        PodcastEpisodeDTO episode = podcastService.findEpisodeById(episodeId);
+        popularityService.recordView(ContentType.EPISODE, episode.getId());
+        return episode;
+    }
+
+    @GetMapping("/popular")
+    @Operation(summary = "Топ-10 популярных эпизодов за текущий час")
+    @ResponseStatus(HttpStatus.OK)
+    public List<PopularContentDTO> findPopular() {
+        return podcastService.findPopularEpisodes();
     }
 
     @PatchMapping("/{episodeId}")

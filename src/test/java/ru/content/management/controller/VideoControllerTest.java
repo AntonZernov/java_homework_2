@@ -5,11 +5,13 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import ru.content.management.service.PopularityService;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import ru.content.management.dto.VideoCreateDTO;
+import ru.content.management.dto.PopularContentDTO;
 import ru.content.management.dto.VideoDTO;
 import ru.content.management.dto.VideoUpdateDTO;
 import ru.content.management.exception.EntityNotFoundException;
@@ -35,6 +37,9 @@ class VideoControllerTest {
 
     @Autowired
     private ObjectMapper objectMapper;
+
+    @MockBean
+    private PopularityService popularityService;
 
     @MockBean
     private VideoService videoService;
@@ -216,5 +221,14 @@ class VideoControllerTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404))
                 .andExpect(jsonPath("$.message").value(VIDEO_NOT_FOUND));
+    }
+
+    @Test
+    void findPopularSuccessTest() throws Exception {
+        given(videoService.findPopular()).willReturn(List.of(new PopularContentDTO()));
+
+        mockMvc.perform(get("/videos/popular"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
     }
 }

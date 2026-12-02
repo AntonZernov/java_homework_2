@@ -16,6 +16,7 @@ import ru.content.management.dto.PodcastUpdateDTO;
 import ru.content.management.entity.Podcast;
 import ru.content.management.entity.PodcastEpisode;
 import ru.content.management.exception.EntityNotFoundException;
+import ru.content.management.model.ContentType;
 import ru.content.management.repository.PodcastEpisodeRepository;
 import ru.content.management.repository.PodcastRepository;
 import ru.content.management.utils.PodcastEpisodeMapper;
@@ -37,6 +38,9 @@ class PodcastServiceImplTest {
 
     @Mock
     private PodcastEpisodeRepository podcastEpisodeRepository;
+
+    @Mock
+    private PopularityService popularityService;
 
     @InjectMocks
     private PodcastServiceImpl podcastService;
@@ -187,6 +191,7 @@ class PodcastServiceImplTest {
 
         verify(podcastRepository).existsById(1L);
         verify(podcastRepository).deleteById(1L);
+        verify(popularityService).remove(ContentType.PODCAST, 1L);
     }
 
     @Test
@@ -382,6 +387,7 @@ class PodcastServiceImplTest {
 
         verify(podcastEpisodeRepository).existsById(1L);
         verify(podcastEpisodeRepository).deleteById(1L);
+        verify(popularityService).remove(ContentType.EPISODE, 1L);
     }
 
     @Test

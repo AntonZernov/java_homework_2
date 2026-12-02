@@ -5,11 +5,13 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import ru.content.management.service.PopularityService;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import ru.content.management.dto.PodcastCreateDTO;
+import ru.content.management.dto.PopularContentDTO;
 import ru.content.management.dto.PodcastDTO;
 import ru.content.management.dto.PodcastEpisodeCreateDTO;
 import ru.content.management.dto.PodcastEpisodeDTO;
@@ -37,6 +39,9 @@ class PodcastControllerTest {
 
     @Autowired
     private ObjectMapper objectMapper;
+
+    @MockBean
+    private PopularityService popularityService;
 
     @MockBean
     private PodcastService podcastService;
@@ -277,5 +282,14 @@ class PodcastControllerTest {
                 .andExpect(jsonPath("$.error").value(HttpStatus.BAD_REQUEST.getReasonPhrase()))
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(VALIDATION_ERROR_MESSAGE));
+    }
+
+    @Test
+    void findPopularSuccessTest() throws Exception {
+        given(podcastService.findPopular()).willReturn(List.of(new PopularContentDTO()));
+
+        mockMvc.perform(get("/podcasts/popular"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
     }
 }
